@@ -1,0 +1,114 @@
+/* Block Buccaneer — legal & support pages */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1c2033;
+  --muted: #5d6480;
+  --line: #e3e6f0;
+  --accent: #3b4fd8;
+  --accent-soft: #eef0ff;
+  --gold: #e0a514;
+  --shadow: 0 1px 2px rgba(20, 24, 60, .06), 0 8px 24px rgba(20, 24, 60, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1226;
+    --surface: #171b36;
+    --text: #e9ebf7;
+    --muted: #a3a9c9;
+    --line: #2a3060;
+    --accent: #8fa2ff;
+    --accent-soft: #222a5c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+/* header */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 17px; }
+.brand:hover { text-decoration: none; }
+.brand img { border-radius: 9px; box-shadow: var(--shadow); }
+nav a { color: var(--muted); font-weight: 500; font-size: 15px; padding: 6px 10px; border-radius: 8px; }
+nav a:hover { color: var(--text); background: var(--accent-soft); text-decoration: none; }
+nav a.active { color: var(--accent); background: var(--accent-soft); }
+
+/* document */
+main { padding: 40px 20px 56px; }
+.doc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 40px 44px;
+}
+.doc h1 { font-size: 34px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 20px; }
+.doc h2 {
+  font-size: 21px; letter-spacing: -.01em; margin: 40px 0 10px;
+  padding-top: 18px; border-top: 1px solid var(--line);
+  scroll-margin-top: 84px;
+}
+.doc p, .doc li { color: var(--text); }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin: 6px 0; }
+.doc li > ul, .doc li > ol { margin-top: 6px; }
+.doc p.cont { margin-left: 22px; }
+.doc strong { font-weight: 650; }
+.meta {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+  margin: 0 0 28px; padding: 16px 18px;
+  background: var(--accent-soft); border-radius: 12px;
+}
+.meta div { min-width: 0; }
+.meta dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.meta dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.toc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; }
+.toc p { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.toc ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 28px; }
+.toc li { margin: 3px 0; break-inside: avoid; }
+
+/* home */
+.hero { text-align: center; padding: 28px 0 8px; }
+.hero img { border-radius: 26px; box-shadow: var(--shadow); }
+.hero h1 { font-size: 40px; letter-spacing: -.02em; margin: 18px 0 6px; }
+.lead { color: var(--muted); font-size: 18px; margin: 0 auto; max-width: 520px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 36px; }
+.card {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px; box-shadow: var(--shadow); color: var(--text);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--accent); text-decoration: none; }
+.card h2 { margin: 0; font-size: 19px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+.card span { color: var(--accent); font-weight: 600; font-size: 15px; margin-top: 6px; }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 22px 0 36px; text-align: center; }
+
+@media (max-width: 640px) {
+  main { padding: 24px 16px 40px; }
+  .doc { padding: 26px 20px; border-radius: 14px; }
+  .doc h1 { font-size: 28px; }
+  .toc ul { columns: 1; }
+  .hero h1 { font-size: 32px; }
+  nav a { padding: 6px 7px; font-size: 14px; }
+}
